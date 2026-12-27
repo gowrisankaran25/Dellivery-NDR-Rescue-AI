@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dellivery NDR Rescue AI — Demo</title>
+  <link rel="stylesheet" href="app/static/style.css">
+</head>
+<body>
+  <aside>
+    <h2>◈ Dellivery</h2>
+    <p>NDR RESCUE AI</p>
+    <nav>
+      <a class="active" href="#dashboard">Overview</a>
+      <a href="#shipments">Shipments</a>
+      <a href="#chat">Customer chat</a>
+      <a href="#timeline">Timeline</a>
+    </nav>
+    <small>GitHub Pages Demo</small>
+  </aside>
+  <main id="dashboard">
+    <header>
+      <div>
+        <small>OPERATIONS / CONTROL CENTER</small>
+        <h1>NDR Rescue Dashboard</h1>
+      </div>
+      <button onclick="refresh()">↻ Refresh</button>
+    </header>
+    <div class="demo-notice" role="note">
+      Demo mode: fictional sample data only. Changes stay in this browser session; no TMS or server is connected.
+    </div>
+    <section class="stats">
+      <article><span>Contacted</span><b id="contacted">0</b><small>Demo conversations</small></article>
+      <article><span>Resolved</span><b id="resolved">0</b><small>Simulated outcomes</small></article>
+      <article><span>Rescued rate</span><b id="rate">0%</b><small>Resolved / contacted</small></article>
+      <article><span>System status</span><b class="green">● Demo</b><small>Browser-only simulation</small></article>
+    </section>
+    <section class="panel" id="shipments">
+      <div class="panelhead">
+        <div><h2>Conversations</h2><p>Sample delivery recovery activity</p></div>
+        <button onclick="loadConversations()">Load conversations</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>AWB</th><th>Customer</th><th>Language</th><th>Status</th><th>Outcome</th><th>Action</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="panel" id="chat">
+        <h2>Customer chat simulator</h2>
+        <p>Try a sample response such as “Please reschedule for tomorrow” or “STOP”.</p>
+        <div class="field"><label for="awb">Demo AWB</label><input id="awb" placeholder="Enter a demo shipment ID"></div>
+        <button onclick="startChat()">Start demo conversation</button>
+        <div id="chatbox" class="chatbox"><p class="muted">Choose a sample conversation or start one.</p></div>
+        <div class="send">
+          <input id="message" placeholder="Type a demo customer reply..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+      <div class="panel" id="timeline">
+        <h2>Shipment timeline</h2>
+        <p>Demo events for the selected conversation.</p>
+        <div id="events" class="events">Select a conversation to view its timeline.</div>
+        <h3>Demo controls</h3>
+        <p>No TMS writes · No real shipments · No server-side storage</p>
+      </div>
+    </section>
+  </main>
+  <script src="pages-demo.js"></script>
+</body>
+</html>

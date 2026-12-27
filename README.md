@@ -22,6 +22,10 @@ The repository includes a Render Blueprint. In the Render Dashboard, create a ne
 
 This free configuration is for a public demo only: it disables evaluation endpoints, does not configure a TMS API key, and uses temporary SQLite storage that is cleared when the service restarts or redeploys. Do not use real shipment or customer data. The app does not currently provide authentication; do not add a real TMS key or use this configuration for production.
 
+## GitHub Pages demo
+
+The GitHub Pages site at https://gowrisankaran25.github.io/Dellivery-NDR-Rescue-AI/ is a browser-only simulation. It uses fictional sample conversations and makes no backend or TMS requests. Interactions are held in memory and reset when the page reloads. The full FastAPI application is not hosted by GitHub Pages.
+
 ## TMS key
 
 Create a sandbox tenant:
