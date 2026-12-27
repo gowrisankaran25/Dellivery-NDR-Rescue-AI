@@ -16,6 +16,12 @@ uvicorn app.main:app --reload
 
 Open http://localhost:8000. API docs: http://localhost:8000/docs.
 
+## Deploy a Render demo
+
+The repository includes a Render Blueprint. In the Render Dashboard, create a new Blueprint and connect this repository to deploy `render.yaml`.
+
+This free configuration is for a public demo only: it disables evaluation endpoints, does not configure a TMS API key, and uses temporary SQLite storage that is cleared when the service restarts or redeploys. Do not use real shipment or customer data. The app does not currently provide authentication; do not add a real TMS key or use this configuration for production.
+
 ## TMS key
 
 Create a sandbox tenant:
